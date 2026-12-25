@@ -1,0 +1,41 @@
+{% extends "base.html" %}
+{% load ssc_tags %}
+{% block content %}
+{% include "partials/page_hero.html" with title="درباره ما" lead="آشنایی با شرکت سازگار صنعت کاسپین، حوزه‌های فعالیت و جهت‌گیری توسعه آن." %}
+
+<section class="sec"><div class="wrap split">
+<div class="prose"><span class="eyebrow eyebrow--dark">معرفی شرکت</span><h2 class="h2">{{ site.name_fa }}</h2>
+{{ site.about_text|paragraphs }}</div>
+<div class="brandcard reveal"><img src="{{ site.logo_url }}" width="{{ site.logo_attr_width }}" height="{{ site.logo_attr_height }}" alt="لوگوی {{ site.name_fa }}" loading="lazy"><div class="brandcard__meta">{% if site.headquarters %}<span>{{ site.headquarters }}</span>{% endif %}{% if site.founded_year %}<span>از سال {{ site.founded_year|persian_digits }}</span>{% endif %}{% if site.short_name %}<span class="lat">{{ site.short_name }}</span>{% endif %}</div></div>
+</div></section>
+
+<section class="sec sec--tint"><div class="wrap"><div class="sec-head"><div class="sec-head__t"><span class="eyebrow eyebrow--dark">اطلاعات شرکت</span><h2>شناسنامه شرکت</h2></div></div>
+<dl class="dl-grid">
+{% if site.name_fa %}<div><dt>نام فارسی</dt><dd>{{ site.name_fa }}</dd></div>{% endif %}
+{% if site.name_en %}<div><dt>نام انگلیسی</dt><dd>{{ site.name_en|latin }}</dd></div>{% endif %}
+{% if site.short_name %}<div><dt>نام اختصاری</dt><dd>{{ site.short_name|latin }}</dd></div>{% endif %}
+{% if site.founded_year %}<div><dt>سال تأسیس</dt><dd>{{ site.founded_year|persian_digits }}</dd></div>{% endif %}
+{% if site.headquarters %}<div><dt>دفتر مرکزی</dt><dd>{{ site.headquarters }}</dd></div>{% endif %}
+{% if site.activity_area %}<div><dt>محدوده فعالیت</dt><dd>{{ site.activity_area }}</dd></div>{% endif %}
+{% if site.activity_field %}<div><dt>زمینه فعالیت</dt><dd>{{ site.activity_field }}</dd></div>{% endif %}
+{% if site.show_registration_number and site.registration_number %}<div><dt>شماره ثبت</dt><dd>{{ site.registration_number|persian_digits }}</dd></div>{% endif %}
+</dl></div></section>
+
+{% if site.history_text or site.mission_text %}
+<section class="sec"><div class="wrap"><div class="cols-2">
+{% if site.history_text %}<div class="prose reveal"><span class="eyebrow eyebrow--dark">مسیر ما</span><h2 class="h2">تاریخچه و مسیر رشد</h2>{{ site.history_text|paragraphs }}</div>{% endif %}
+{% if site.mission_text %}<div class="prose reveal"><span class="eyebrow eyebrow--dark">مأموریت</span><h2 class="h2">مأموریت شرکت</h2>{{ site.mission_text|paragraphs }}</div>{% endif %}
+</div></div></section>
+{% endif %}
+
+{% if advantages %}
+<section class="sec sec--navy"><div class="wrap"><div class="sec-head"><div class="sec-head__t"><span class="eyebrow">چرا {{ site.name_fa }}</span><h2>مزیت‌های رقابتی ما</h2><p>آنچه ما را در ارائه خدمات پیمانکاری، دریایی و بندری متمایز می‌کند.</p></div></div>
+<ul class="adv">{% for item in advantages %}<li class="adv__item reveal"><div class="adv__ic">{% icon item.icon %}</div><h3>{{ item.title }}</h3>{% if item.text %}<p>{{ item.text }}</p>{% endif %}</li>{% endfor %}</ul></div></section>
+{% endif %}
+
+{% if vision_items %}
+<section class="sec"><div class="wrap"><div class="sec-head"><div class="sec-head__t"><span class="eyebrow eyebrow--dark">چشم‌انداز</span><h2>چشم‌انداز توسعه</h2>{% if site.vision_intro %}<p>{{ site.vision_intro }}</p>{% endif %}</div></div>
+<ul class="vision">{% for item in vision_items %}<li class="vision__item reveal"><div class="vision__ic">{% icon item.icon %}</div><h3>{{ item.title }}</h3></li>{% endfor %}</ul>
+{% if site.vision_note %}<p class="note">{% icon "compass" %}<span>{{ site.vision_note }}</span></p>{% endif %}</div></section>
+{% endif %}
+{% endblock %}

@@ -1,0 +1,18 @@
+{% extends "base.html" %}
+{% load ssc_tags %}
+{% block content %}
+{% include "partials/page_hero.html" with title="پروژه‌ها و سوابق کاری" lead="سوابق همکاری سازگار صنعت کاسپین با شرکت‌های فعال در حوزه خدمات دریایی و بندری." crumb="پروژه‌ها" %}
+
+<section class="sec"><div class="wrap">
+{% if projects %}
+<h2 class="sr-only">فهرست پروژه‌ها</h2>
+{% if categories %}<div class="filters" role="group" aria-label="فیلتر پروژه‌ها" data-filter-bar hidden>
+<button type="button" class="filter is-on" data-filter="all" aria-pressed="true">همه</button>{% for category in categories %}
+<button type="button" class="filter" data-filter="{{ category.slug }}" aria-pressed="false">{{ category.title }}</button>{% endfor %}
+</div>{% endif %}
+<div class="grid-3" data-filter-list>{% for project in projects %}{% include "partials/project_card.html" %}{% endfor %}</div>
+{% else %}
+<div class="empty"><span class="empty__ic">{% icon "briefcase" %}</span><h2>پروژه‌ای برای نمایش وجود ندارد</h2><p>سوابق و پروژه‌های شرکت پس از ثبت در این بخش نمایش داده می‌شوند.</p><a class="btn btn--primary" href="{{ contact_url }}">تماس با ما {% icon "arrow-left" %}</a></div>
+{% endif %}
+</div></section>
+{% endblock %}

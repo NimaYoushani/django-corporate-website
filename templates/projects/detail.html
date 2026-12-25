@@ -1,0 +1,29 @@
+{% extends "base.html" %}
+{% load ssc_tags %}
+{% block content %}
+{% url 'projects:list' as projects_url %}
+{% include "partials/page_hero.html" with title=project.title lead=project.summary parent_label="پروژه‌ها" parent_url=projects_url %}
+
+{% with logo=project.get_logo %}
+<section class="sec"><div class="wrap">
+<div{% if project.cover_image or logo %} class="split"{% endif %}>
+<div class="prose">{% if project.category %}<span class="tag" style="margin-bottom:14px">{{ project.category.title }}</span>{% endif %}
+{{ project.description|paragraphs }}
+{% if project.location or project.period %}<dl class="dl-grid" style="margin-top:28px">
+{% if project.location %}<div><dt>محل اجرا</dt><dd>{{ project.location }}</dd></div>{% endif %}
+{% if project.period %}<div><dt>بازهٔ زمانی</dt><dd>{{ project.period }}</dd></div>{% endif %}
+</dl>{% endif %}
+<p style="margin-top:28px"><a class="btn btn--primary" href="{{ contact_url }}">درخواست تماس {% icon "arrow-left" %}</a></p></div>
+{% if project.cover_image %}<div class="svc-row__media reveal"><img src="{{ project.cover_image.url }}" alt="{{ project.title }}" decoding="async"></div>
+{% elif logo %}<div class="proj__media reveal" style="min-height:320px;border-radius:var(--r-l)"><img class="logo{% if logo.wide %} wide{% endif %}" src="{{ logo.url }}"{% if logo.width %} width="{{ logo.width }}" height="{{ logo.height }}"{% endif %} alt="{{ project.title }}" decoding="async"></div>{% endif %}
+</div>
+{% if gallery %}<div class="gallery" aria-label="تصاویر پروژه">{% for image in gallery %}<a href="{{ image.image.url }}" data-lightbox data-alt="{{ image.alt_text|default:project.title }}"><img src="{{ image.image.url }}" alt="{{ image.alt_text|default:project.title }}" loading="lazy" decoding="async"></a>{% endfor %}</div>{% endif %}
+</div></section>
+{% endwith %}
+
+{% if other_projects %}
+<section class="sec sec--tint"><div class="wrap"><div class="sec-head"><div class="sec-head__t"><span class="eyebrow eyebrow--dark">سوابق کاری</span><h2>سایر پروژه‌ها</h2></div><a class="link-more" href="{{ projects_url }}">همه پروژه‌ها {% icon "arrow-left" %}</a></div>
+<div class="grid-3">{% for project in other_projects %}{% include "partials/project_card.html" %}{% endfor %}</div></div></section>
+{% endif %}
+{% endblock %}
+{% block body_extra %}{% if gallery %}{% include "partials/lightbox.html" %}{% endif %}{% endblock %}

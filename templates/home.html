@@ -1,0 +1,54 @@
+{% extends "base.html" %}
+{% load ssc_tags %}
+{% block head_extra %}<script type="application/ld+json">{{ json_ld|safe }}</script>{% endblock %}
+{% block content %}
+<section class="hero">
+<div class="hero__media"><img src="{{ site.hero_image_url }}" width="1115" height="793" alt="{{ site.hero_alt }}" fetchpriority="high" decoding="async"></div>
+<div class="wrap hero__in"><div class="hero__txt">
+{% if site.hero_eyebrow %}<span class="eyebrow">{{ site.hero_eyebrow }}</span>{% endif %}
+<h1>{{ site.hero_title|emphasize }}</h1>
+{% if site.hero_lead %}<p class="hero__lead">{{ site.hero_lead }}</p>{% endif %}
+<div class="hero__cta"><a class="btn btn--primary" href="{% url 'services:list' %}">مشاهده خدمات {% icon "arrow-left" %}</a><a class="btn btn--ghost" href="{{ contact_url }}">تماس با ما</a></div>
+{% if services %}<ul class="hero__chips">{% for service in services %}<li class="chip-dark">{% icon service.icon %}{{ service.short_title }}</li>{% endfor %}</ul>{% endif %}
+</div></div></section>
+
+<section class="facts" aria-label="اطلاعات کلی شرکت"><div class="wrap"><ul class="facts__in">
+{% if site.founded_year %}<li class="fact"><span class="fact__ic">{% icon "calendar-days" %}</span><span><small>سال تأسیس</small><b>{{ site.founded_year|persian_digits }}</b></span></li>{% endif %}
+{% if site.headquarters %}<li class="fact"><span class="fact__ic">{% icon "map-pin" %}</span><span><small>دفتر مرکزی</small><b>{{ site.headquarters }}</b></span></li>{% endif %}
+{% if site.activity_area %}<li class="fact"><span class="fact__ic">{% icon "anchor" %}</span><span><small>محدوده فعالیت</small><b>{{ site.activity_area }}</b></span></li>{% endif %}
+{% if site.activity_field %}<li class="fact"><span class="fact__ic">{% icon "briefcase" %}</span><span><small>زمینه فعالیت</small><b>{{ site.activity_field }}</b></span></li>{% endif %}
+</ul></div></section>
+
+<section class="sec"><div class="wrap split">
+<div class="prose reveal"><span class="eyebrow eyebrow--dark">درباره شرکت</span><h2 class="h2">{{ site.home_about_title }}</h2>
+{{ site.home_about_text|paragraphs }}
+{% if highlights %}<ul class="ticks">{% for line in highlights %}<li>{% icon "circle-check" %}{{ line }}</li>{% endfor %}</ul>{% endif %}
+<a class="btn btn--outline" href="{% url 'core:about' %}">بیشتر درباره ما {% icon "arrow-left" %}</a></div>
+<div class="brandcard reveal"><img src="{{ site.logo_url }}" width="{{ site.logo_attr_width }}" height="{{ site.logo_attr_height }}" alt="لوگوی {{ site.name_fa }}" loading="lazy"><div class="brandcard__meta">{% if site.headquarters %}<span>{{ site.headquarters }}</span>{% endif %}{% if site.founded_year %}<span>از سال {{ site.founded_year|persian_digits }}</span>{% endif %}{% if site.short_name %}<span class="lat">{{ site.short_name }}</span>{% endif %}</div></div>
+</div></section>
+
+{% if services %}
+<section class="sec sec--tint"><div class="wrap"><div class="sec-head"><div class="sec-head__t"><span class="eyebrow eyebrow--dark">خدمات</span><h2>خدمات ما</h2><p>تعمیرات و شست‌وشوی کانتینر و سرویس ایاب‌وذهاب پرسنل برای شرکت‌های فعال در حوزه خدمات دریایی و بندری.</p></div><a class="link-more" href="{% url 'services:list' %}">همه خدمات {% icon "arrow-left" %}</a></div>
+<div class="grid-3">{% for service in services %}<article class="card svc reveal"><div class="svc__media"><div class="svc__img">{% if service.image %}<img src="{{ service.image.url }}" width="960" height="540" alt="{{ service.alt_text }}" loading="lazy" decoding="async">{% endif %}</div><span class="svc__badge">{% icon service.icon %}</span></div><div class="svc__body"><h3>{{ service.title }}</h3>{% if service.summary %}<p>{{ service.summary|latin }}</p>{% endif %}<a class="link-more svc__more" href="{{ service.get_absolute_url }}" aria-label="جزئیات خدمت: {{ service.title }}">جزئیات خدمت {% icon "arrow-left" %}</a></div></article>{% endfor %}</div>
+{% if container_types %}
+<h3 class="types-title">انواع کانتینرهای تحت پوشش خدمات</h3>
+<ul class="types">{% for chip in container_types %}<li class="type"><span class="type__ic">{% icon chip.icon|default:"container" %}</span><span><b>{{ chip.text }}</b>{% if chip.latin_text %}<small>{{ chip.latin_text|latin }}</small>{% endif %}</span></li>{% endfor %}</ul>
+{% endif %}
+</div></section>
+{% endif %}
+
+{% if advantages %}
+<section class="sec sec--navy"><div class="wrap"><div class="sec-head"><div class="sec-head__t"><span class="eyebrow">چرا {{ site.name_fa }}</span><h2>مزیت‌های رقابتی ما</h2><p>آنچه ما را در ارائه خدمات پیمانکاری، دریایی و بندری متمایز می‌کند.</p></div></div>
+<ul class="adv">{% for item in advantages %}<li class="adv__item reveal"><div class="adv__ic">{% icon item.icon %}</div><h3>{{ item.title }}</h3>{% if item.text %}<p>{{ item.text }}</p>{% endif %}</li>{% endfor %}</ul></div></section>
+{% endif %}
+
+{% if home_projects %}
+<section class="sec"><div class="wrap"><div class="sec-head"><div class="sec-head__t"><span class="eyebrow eyebrow--dark">سوابق کاری</span><h2>سوابق و پروژه‌ها</h2><p>نمونه‌ای از همکاری‌های {{ site.name_fa }} با شرکت‌های فعال در حوزه خدمات دریایی و بندری.</p></div><a class="link-more" href="{% url 'projects:list' %}">همه پروژه‌ها {% icon "arrow-left" %}</a></div>
+<div class="grid-3 snap-m">{% for project in home_projects %}{% include "partials/project_card.html" %}{% endfor %}</div></div></section>
+{% endif %}
+
+{% if home_partners %}
+<section class="sec sec--tint"><div class="wrap"><div class="sec-head"><div class="sec-head__t"><span class="eyebrow eyebrow--dark">مشتریان و همکاران</span><h2>مجموعه‌هایی که با آن‌ها همکاری داشته‌ایم</h2></div><a class="link-more" href="{% url 'partners:list' %}">همه همکاران {% icon "arrow-left" %}</a></div>
+<ul class="logos">{% for partner in home_partners %}<li class="logo-tile reveal">{% if partner.logo %}<img{% if partner.logo_is_wide %} class="wide"{% endif %} src="{{ partner.logo.url }}"{% if partner.logo_width %} width="{{ partner.logo_width }}" height="{{ partner.logo_height }}"{% endif %} alt="{{ partner.name }}" loading="lazy" decoding="async">{% else %}<span>{{ partner.name }}</span>{% endif %}</li>{% endfor %}</ul></div></section>
+{% endif %}
+{% endblock %}

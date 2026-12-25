@@ -1,0 +1,11 @@
+# Only for MySQL / MariaDB (DB_ENGINE=mysql in .env).
+# (ASCII-only on purpose, see requirements.txt.)
+#
+# Install ONE of the two options below.
+#
+# Option 1 (faster, but needs compiling; fails to install on some shared hosts):
+mysqlclient>=2.2
+#
+# Option 2 (pure Python). If mysqlclient fails to install, delete the line above
+# and enable this one:
+# PyMySQL>=1.1

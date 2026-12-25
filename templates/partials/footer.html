@@ -1,0 +1,14 @@
+{% load ssc_tags %}<footer class="ftr"><div class="wrap">
+<div class="ftr__grid">
+<div class="ftr__brand"><img src="{{ site.logo_url }}" width="{{ site.logo_attr_width }}" height="{{ site.logo_attr_height }}" alt="{{ site.name_fa }}" loading="lazy">{% if site.footer_text %}<p>{{ site.footer_text }}</p>{% endif %}</div>
+<div><h2 class="ftr__h">صفحات سایت</h2><ul>{% for item in footer_pages %}<li><a href="{{ item.url }}">{{ item.label }}</a></li>{% endfor %}</ul></div>
+<div><h2 class="ftr__h">خدمات</h2><ul>{% for service in footer_services %}<li><a href="{{ service.get_absolute_url }}">{{ service.title }}</a></li>{% empty %}<li><a href="{% url 'services:list' %}">همه خدمات</a></li>{% endfor %}</ul></div>
+<div class="ftr__contact"><h2 class="ftr__h">تماس با ما</h2><ul>
+{% if site.address %}<li>{% icon "map-pin" %}<span>{{ site.address }}</span></li>{% endif %}
+{% if site.phone %}<li>{% icon "phone" %}<a class="ltr" href="tel:{{ site.phone|tel_href }}">{{ site.phone|phone_pretty }}</a></li>{% endif %}
+{% if site.mobile %}<li>{% icon "smartphone" %}<a class="ltr" href="tel:{{ site.mobile|tel_href }}">{{ site.mobile|phone_pretty }}</a></li>{% endif %}
+{% if site.email %}<li>{% icon "mail" %}<a class="ltr" href="mailto:{{ site.email }}">{{ site.email }}</a></li>{% endif %}
+</ul></div>
+</div>
+<div class="ftr__bar"><span>© {{ jalali_year|persian_digits }} {{ site.name_fa }}. تمامی حقوق محفوظ است.</span>{% if site.domain %}<span class="ltr">{{ site.domain }}</span>{% endif %}</div>
+</div></footer>

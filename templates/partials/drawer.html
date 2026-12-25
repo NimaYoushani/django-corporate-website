@@ -1,0 +1,9 @@
+{% load ssc_tags %}<div class="drawer" id="drawer" role="dialog" aria-modal="true" aria-label="منوی موبایل">
+<div class="drawer__top"><img src="{{ site.logo_url }}" width="{{ site.logo_attr_width }}" height="{{ site.logo_attr_height }}" alt="{{ site.name_fa }}" loading="lazy"><button class="drawer__close" type="button" aria-label="بستن منو">{% icon "x" %}</button></div>
+<nav aria-label="منوی موبایل">{% for item in footer_pages %}<a href="{{ item.url }}"{% if item.active %} aria-current="page"{% endif %}>{{ item.label }}{% icon "chevron-left" %}</a>{% endfor %}</nav>
+<div class="drawer__foot">
+{% if site.phone %}<a class="btn btn--primary btn--block" href="tel:{{ site.phone|tel_href }}">{% icon "phone" %}تماس تلفنی</a>{% endif %}
+{% if site.mobile %}<div class="drawer__meta">{% icon "smartphone" %}<a class="ltr" href="tel:{{ site.mobile|tel_href }}">{{ site.mobile|phone_pretty }}</a></div>{% endif %}
+{% if site.email %}<div class="drawer__meta">{% icon "mail" %}<a class="ltr" href="mailto:{{ site.email }}">{{ site.email }}</a></div>{% endif %}
+</div>
+</div>

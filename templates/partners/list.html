@@ -1,0 +1,15 @@
+{% extends "base.html" %}
+{% load ssc_tags %}
+{% block content %}
+{% include "partials/page_hero.html" with title="مشتریان و همکاران" lead="شرکت‌ها و مجموعه‌هایی که سازگار صنعت کاسپین با آن‌ها همکاری داشته است." %}
+
+<section class="sec"><div class="wrap">
+{% if partners %}
+<div class="sec-head"><div class="sec-head__t"><span class="eyebrow eyebrow--dark">مشتریان و همکاران</span><h2>مجموعه‌های همکار</h2><p>شرکت‌ها و مجموعه‌هایی که {{ site.name_fa }} در حوزه خدمات دریایی و بندری با آن‌ها همکاری داشته است.</p></div></div>
+<ul class="partners">{% for partner in partners %}<li class="partner reveal"><div class="partner__logo">{% if partner.logo %}<img{% if partner.logo_is_wide %} class="wide"{% endif %} src="{{ partner.logo.url }}"{% if partner.logo_width %} width="{{ partner.logo_width }}" height="{{ partner.logo_height }}"{% endif %} alt="{{ partner.name }}" loading="lazy" decoding="async">{% else %}<span class="partner__ph">{% icon "anchor" %}</span>{% endif %}</div>
+<h3>{% if partner.website %}<a href="{{ partner.website }}" rel="noopener noreferrer" target="_blank">{{ partner.name }}</a>{% else %}{{ partner.name }}{% endif %}</h3>{% if partner.kind %}<small>{{ partner.get_kind_display }}</small>{% endif %}</li>{% endfor %}</ul>
+{% else %}
+<div class="empty"><span class="empty__ic">{% icon "briefcase" %}</span><h2>فهرست مشتریان و همکاران در دست تکمیل است</h2><p>نام مجموعه‌های همکار پس از دریافت تأیید در این بخش نمایش داده می‌شود.</p><a class="btn btn--primary" href="{{ contact_url }}">تماس با ما {% icon "arrow-left" %}</a></div>
+{% endif %}
+</div></section>
+{% endblock %}

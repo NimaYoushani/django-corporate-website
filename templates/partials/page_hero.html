@@ -1,0 +1,5 @@
+{% load ssc_tags %}<section class="phero"><div class="wrap">
+<nav class="crumbs" aria-label="مسیر صفحه"><a href="{% url 'core:home' %}">خانه</a>{% icon "chevron-left" %}{% if parent_url %}<a href="{{ parent_url }}">{{ parent_label }}</a>{% icon "chevron-left" %}{% endif %}<span aria-current="page">{{ crumb|default:title }}</span></nav>
+<h1>{{ title }}</h1>{% if lead %}
+<p>{{ lead }}</p>{% endif %}
+</div></section>

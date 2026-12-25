@@ -1,0 +1,22 @@
+{% extends "base.html" %}
+{% load ssc_tags %}
+{% block content %}
+{% url 'services:list' as services_url %}
+{% include "partials/page_hero.html" with title=service.title lead=service.summary parent_label="خدمات" parent_url=services_url %}
+
+<section class="sec"><div class="wrap">
+<div class="svc-row">
+<div class="svc-row__media reveal">{% if service.page_image_url %}<img src="{{ service.page_image_url }}" width="960" height="540" alt="{{ service.alt_text }}" decoding="async">{% endif %}</div>
+<div class="reveal">{% if service.eyebrow %}<span class="eyebrow eyebrow--dark">{{ service.eyebrow }}</span>{% endif %}
+{{ service.details|paragraphs }}
+{% with chips=service.chips.all %}{% if chips %}{% if service.sub_label %}<p class="sub-label">{{ service.sub_label }}</p>{% endif %}
+<ul class="chips">{% for chip in chips %}<li class="chip">{% if chip.icon %}{% icon chip.icon %}{% endif %}{{ chip.text }}{% if chip.latin_text %} <span class="ltr">({{ chip.latin_text }})</span>{% endif %}</li>{% endfor %}</ul>{% endif %}{% endwith %}
+<a class="btn btn--primary" href="{{ contact_url }}">درخواست تماس {% icon "arrow-left" %}</a></div>
+</div>
+</div></section>
+
+{% if other_services %}
+<section class="sec sec--tint"><div class="wrap"><div class="sec-head"><div class="sec-head__t"><span class="eyebrow eyebrow--dark">خدمات</span><h2>سایر خدمات ما</h2></div><a class="link-more" href="{{ services_url }}">همه خدمات {% icon "arrow-left" %}</a></div>
+<ul class="chips">{% for other in other_services %}<li class="chip">{% icon other.icon %}<a href="{{ other.get_absolute_url }}">{{ other.title }}</a></li>{% endfor %}</ul></div></section>
+{% endif %}
+{% endblock %}

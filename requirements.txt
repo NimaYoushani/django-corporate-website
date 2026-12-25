@@ -1,0 +1,12 @@
+# Core dependencies. (This file is ASCII-only on purpose: pip decodes it with the
+# system locale, and non-ASCII text breaks `pip install -r` on some Windows setups.)
+#
+# pip picks the right Django for the host's Python automatically:
+#   Python 3.10 - 3.13 -> Django 5.2 LTS (recommended; supported until April 2028)
+#   Python 3.8 / 3.9   -> Django 4.2 (security support ended in April 2026;
+#                         use it only if the host has no newer Python)
+Django>=4.2,<5.3
+Pillow>=10.0
+whitenoise>=6.5
+
+# For MySQL/MariaDB also install requirements-mysql.txt.

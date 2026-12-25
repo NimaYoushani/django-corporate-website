@@ -1,0 +1,18 @@
+{% extends "base.html" %}
+{% load ssc_tags %}
+{% block content %}
+{% include "partials/page_hero.html" with title="گواهینامه‌ها و استانداردها" lead="استانداردها و گواهینامه‌های قابل انتشار شرکت." crumb="گواهینامه‌ها" %}
+
+<section class="sec"><div class="wrap">
+{% if certificates %}
+<h2 class="sr-only">فهرست گواهینامه‌ها</h2>
+<div class="certs">{% for certificate in certificates %}<article class="card cert">
+{% if certificate.image %}<a class="cert__img" href="{{ certificate.image.url }}" data-lightbox data-alt="{{ certificate.title }}"><img src="{{ certificate.image.url }}" alt="{{ certificate.title }}" loading="lazy" decoding="async"></a>{% else %}<div class="cert__img"><span class="empty__ic">{% icon "file-badge" %}</span></div>{% endif %}
+<div class="cert__body"><h3>{{ certificate.title }}</h3>{% if certificate.description %}<p>{{ certificate.description }}</p>{% endif %}{% if certificate.valid_until %}<p>اعتبار تا {{ certificate.valid_until|jdate }}</p>{% endif %}{% if certificate.file %}<p><a class="link-more" href="{{ certificate.file.url }}" target="_blank" rel="noopener">مشاهده فایل PDF {% icon "arrow-left" %}</a></p>{% endif %}</div>
+</article>{% endfor %}</div>
+{% else %}
+<div class="empty"><span class="empty__ic">{% icon "file-badge" %}</span><h2>گواهینامه‌ها پس از تأیید نهایی منتشر می‌شوند</h2><p>مدارک و گواهینامه‌های معتبر شرکت پس از دریافت و تأیید، در این بخش نمایش داده خواهند شد.</p><a class="btn btn--primary" href="{{ contact_url }}">تماس با ما {% icon "arrow-left" %}</a></div>
+{% endif %}
+</div></section>
+{% endblock %}
+{% block body_extra %}{% if certificates %}{% include "partials/lightbox.html" %}{% endif %}{% endblock %}

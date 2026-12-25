@@ -1,0 +1,9 @@
+{% extends "base.html" %}
+{% load ssc_tags %}
+{% block title %}صفحه پیدا نشد | {{ site.name_fa }}{% endblock %}
+{% block head_seo %}<meta name="robots" content="noindex">
+{% endblock %}
+{% block content %}
+<section class="sec"><div class="wrap notfound"><b>۴۰۴</b><h1>صفحهٔ مورد نظر پیدا نشد</h1><p>نشانی را بررسی کنید یا از منوی سایت به بخش مورد نظر بروید.</p><a class="btn btn--primary" href="{% url 'core:home' %}">بازگشت به صفحهٔ اصلی {% icon "arrow-left" %}</a></div></section>
+{% endblock %}
+{% block cta %}{% endblock %}

@@ -1,0 +1,24 @@
+{% extends "base.html" %}
+{% load ssc_tags %}
+{% block content %}
+{% include "partials/page_hero.html" with title="خدمات" lead="تعمیرات و شست‌وشوی انواع کانتینر و سرویس و ایاب‌وذهاب پرسنل شرکت‌ها." %}
+
+<section class="sec"{% if services %} style="padding-bottom:24px"{% endif %}><div class="wrap">
+<div class="feature-banner reveal"><img src="{{ site.services_banner_url }}"{% if not site.services_banner_image %} width="1672" height="690"{% endif %} alt="{% if site.services_banner_image %}خدمات {{ site.name_fa }}{% else %}تعمیرات و شست‌وشوی انواع کانتینر{% endif %}" decoding="async"></div>
+{% if features %}<ul class="feat4">{% for feature in features %}<li class="feat">{% icon feature.icon %}<b>{{ feature.title }}</b></li>{% endfor %}</ul>{% endif %}
+</div></section>
+
+{% if services %}
+<section class="sec" style="padding-top:24px"><div class="wrap">
+{% for service in services %}<div class="svc-row{% if forloop.counter|divisibleby:2 %} svc-row--rev{% endif %}" id="{{ service.slug }}">
+<div class="svc-row__media reveal">{% if service.page_image_url %}<img src="{{ service.page_image_url }}" width="960" height="540" alt="{{ service.alt_text }}" loading="lazy" decoding="async">{% endif %}</div>
+<div class="reveal">{% if service.eyebrow %}<span class="eyebrow eyebrow--dark">{{ service.eyebrow }}</span>{% endif %}
+<h2>{{ service.title }}</h2>
+{% if service.description %}{{ service.description|paragraphs }}{% elif service.summary %}<p>{{ service.summary|latin }}</p>{% endif %}
+{% with chips=service.chips.all %}{% if chips %}{% if service.sub_label %}<p class="sub-label">{{ service.sub_label }}</p>{% endif %}
+<ul class="chips">{% for chip in chips %}<li class="chip">{% if chip.icon %}{% icon chip.icon %}{% endif %}{{ chip.text }}{% if chip.latin_text %} <span class="ltr">({{ chip.latin_text }})</span>{% endif %}</li>{% endfor %}</ul>{% endif %}{% endwith %}
+<a class="btn btn--primary" href="{{ contact_url }}">درخواست تماس {% icon "arrow-left" %}</a>{% if service.has_detail %} <a class="btn btn--outline" href="{{ service.get_absolute_url }}">اطلاعات بیشتر</a>{% endif %}</div>
+</div>{% endfor %}
+</div></section>
+{% endif %}
+{% endblock %}

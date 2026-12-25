@@ -1,0 +1,36 @@
+{% extends "base.html" %}
+{% load ssc_tags %}
+{% block cta %}{% endblock %}
+{% block content %}
+{% include "partials/page_hero.html" with title="تماس با ما" lead="برای دریافت اطلاعات بیشتر یا ارسال درخواست همکاری با ما در ارتباط باشید." %}
+
+<section class="sec"><div class="wrap contact"><div class="info">
+{% if site.address %}<div class="info__card"><span class="info__ic">{% icon "map-pin" %}</span><div><small>نشانی دفتر مرکزی</small><b>{{ site.address }}</b>{% if site.postal_code %}<span class="sub">کدپستی: {{ site.postal_code|persian_digits }}</span>{% endif %}</div></div>{% endif %}
+{% if site.phone %}<div class="info__card"><span class="info__ic">{% icon "phone" %}</span><div><small>تلفن دفتر</small><a class="ltr" href="tel:{{ site.phone|tel_href }}">{{ site.phone|phone_pretty }}</a></div></div>{% endif %}
+{% if site.mobile %}<div class="info__card"><span class="info__ic">{% icon "smartphone" %}</span><div><small>موبایل شرکت</small><a class="ltr" href="tel:{{ site.mobile|tel_href }}">{{ site.mobile|phone_pretty }}</a></div></div>{% endif %}
+{% if site.email %}<div class="info__card"><span class="info__ic">{% icon "mail" %}</span><div><small>ایمیل</small><a class="ltr" href="mailto:{{ site.email }}">{{ site.email }}</a></div></div>{% endif %}
+{% if site.map_embed_url %}<div class="mapbox mapbox--embed"><iframe src="{{ site.map_embed_url }}" title="نقشهٔ موقعیت {{ site.name_fa }}" loading="lazy" referrerpolicy="no-referrer-when-downgrade" allowfullscreen></iframe></div>{% endif %}
+</div>
+
+<div class="formcard" id="contact-form"><h2>ارسال پیام</h2>
+{% if site.contact_form_enabled %}
+<p>پیام خود را بنویسید؛ پس از ارسال، پیام شما برای تیم ما ثبت می‌شود.</p>
+{% if sent %}<div class="alert alert--ok" role="status">{% icon "circle-check" %}<span>پیام شما ثبت شد. در اولین فرصت با شما تماس می‌گیریم.</span></div>{% endif %}
+{% if form.non_field_errors %}<div class="alert alert--err" role="alert" id="form-errors"><span>{% for error in form.non_field_errors %}{{ error }}{% if not forloop.last %}<br>{% endif %}{% endfor %}</span></div>{% endif %}
+<form class="form" action="{% url 'contact:contact' %}#contact-form" method="post" novalidate data-contact-form>
+{% csrf_token %}
+<input type="hidden" name="form_token" value="{{ form_token }}">
+<div class="hp" aria-hidden="true"><label for="f-website">وب‌سایت (این بخش را خالی بگذارید)</label><input id="f-website" name="website" type="text" tabindex="-1" autocomplete="off"></div>
+<div class="field{% if form.name.errors %} has-error{% endif %}"><label for="f-name">نام و نام خانوادگی <i>*</i></label><input class="input" id="f-name" name="name" type="text" autocomplete="name" maxlength="120" aria-required="true" value="{{ form.name.value|default_if_none:'' }}"{% if form.name.errors %} aria-invalid="true" aria-describedby="e-name"{% endif %}>{% if form.name.errors %}<span class="err" id="e-name">{{ form.name.errors.0 }}</span>{% endif %}</div>
+<div class="field{% if form.company.errors %} has-error{% endif %}"><label for="f-company">نام شرکت (اختیاری)</label><input class="input" id="f-company" name="company" type="text" autocomplete="organization" maxlength="150" value="{{ form.company.value|default_if_none:'' }}"{% if form.company.errors %} aria-invalid="true" aria-describedby="e-company"{% endif %}>{% if form.company.errors %}<span class="err" id="e-company">{{ form.company.errors.0 }}</span>{% endif %}</div>
+<div class="field{% if form.phone.errors %} has-error{% endif %}"><label for="f-phone">شماره تماس <i>*</i></label><input class="input" id="f-phone" name="phone" type="tel" inputmode="tel" autocomplete="tel" maxlength="30" aria-required="true" value="{{ form.phone.value|default_if_none:'' }}"{% if form.phone.errors %} aria-invalid="true" aria-describedby="e-phone"{% endif %}>{% if form.phone.errors %}<span class="err" id="e-phone">{{ form.phone.errors.0 }}</span>{% endif %}</div>
+<div class="field{% if form.email.errors %} has-error{% endif %}"><label for="f-email">ایمیل (اختیاری)</label><input class="input" id="f-email" name="email" type="email" autocomplete="email" maxlength="254" value="{{ form.email.value|default_if_none:'' }}"{% if form.email.errors %} aria-invalid="true" aria-describedby="e-email"{% endif %}>{% if form.email.errors %}<span class="err" id="e-email">{{ form.email.errors.0 }}</span>{% endif %}</div>
+<div class="field field--full{% if form.subject.errors %} has-error{% endif %}"><label for="f-subject">موضوع <i>*</i></label><input class="input" id="f-subject" name="subject" type="text" maxlength="200" aria-required="true" value="{{ form.subject.value|default_if_none:'' }}"{% if form.subject.errors %} aria-invalid="true" aria-describedby="e-subject"{% endif %}>{% if form.subject.errors %}<span class="err" id="e-subject">{{ form.subject.errors.0 }}</span>{% endif %}</div>
+<div class="field field--full{% if form.message.errors %} has-error{% endif %}"><label for="f-msg">متن پیام <i>*</i></label><textarea class="input" id="f-msg" name="message" rows="5" maxlength="3000" aria-required="true"{% if form.message.errors %} aria-invalid="true" aria-describedby="e-message"{% endif %}>{{ form.message.value|default_if_none:'' }}</textarea>{% if form.message.errors %}<span class="err" id="e-message">{{ form.message.errors.0 }}</span>{% endif %}</div>
+<div class="field field--full"><button class="btn btn--primary btn--block" type="submit">ارسال پیام {% icon "send" %}</button></div>
+</form>
+{% else %}
+<p>ارسال پیام از طریق فرم در حال حاضر غیرفعال است؛ لطفاً از راه‌های تماس کنار این بخش استفاده کنید.</p>
+{% endif %}
+</div></div></section>
+{% endblock %}

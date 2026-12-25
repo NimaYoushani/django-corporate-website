@@ -1,0 +1,8 @@
+{% load ssc_tags %}<template id="lightbox-template">
+<div class="lb is-open" role="dialog" aria-modal="true" aria-label="نمایش تصویر">
+<button type="button" class="lb__close" data-lb="close" aria-label="بستن">{% icon "x" %}</button>
+<button type="button" class="lb__nav lb__prev" data-lb="prev" aria-label="تصویر قبلی">{% icon "chevron-left" "flip" %}</button>
+<img src="" alt="">
+<button type="button" class="lb__nav lb__next" data-lb="next" aria-label="تصویر بعدی">{% icon "chevron-left" %}</button>
+</div>
+</template>

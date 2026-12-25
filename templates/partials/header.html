@@ -1,0 +1,6 @@
+{% load ssc_tags %}<header class="hdr"><div class="wrap hdr__in">
+<a class="hdr__logo" href="{% url 'core:home' %}" aria-label="{{ site.name_fa }} — صفحه اصلی"><img src="{{ site.logo_url }}" width="{{ site.logo_attr_width }}" height="{{ site.logo_attr_height }}" alt="لوگوی {{ site.name_fa }}{% if site.short_name %} ({{ site.short_name }}){% endif %}" decoding="async"></a>
+<nav class="nav" aria-label="منوی اصلی">{% for item in nav_items %}<a href="{{ item.url }}"{% if item.active %} aria-current="page"{% endif %}>{{ item.label }}</a>{% endfor %}</nav>
+<div class="hdr__cta">{% if site.phone %}<a class="hdr__phone" href="tel:{{ site.phone|tel_href }}">{% icon "phone" %}<span class="ltr">{{ site.phone|phone_pretty }}</span></a>{% endif %}<a class="btn btn--primary btn--sm" href="{{ contact_url }}">تماس با ما</a></div>
+<button class="hdr__burger" type="button" aria-label="باز کردن منو" aria-expanded="false" aria-controls="drawer">{% icon "menu" %}</button>
+</div></header>

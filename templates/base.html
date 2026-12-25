@@ -1,0 +1,41 @@
+{% load static %}<!doctype html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{% block title %}{{ seo.title|default:site.name_fa }}{% endblock %}</title>
+<meta name="description" content="{{ seo.description|default:site.default_meta_description }}">
+{% if block_robots %}<meta name="robots" content="noindex, nofollow">{% endif %}
+{% block head_seo %}{% if seo.url %}<link rel="canonical" href="{{ seo.url }}">
+{% endif %}<meta property="og:type" content="website">
+<meta property="og:locale" content="fa_IR">
+<meta property="og:site_name" content="{{ site.name_fa }}">
+<meta property="og:title" content="{{ seo.title|default:site.name_fa }}">
+<meta property="og:description" content="{{ seo.description|default:site.default_meta_description }}">
+{% if seo.url %}<meta property="og:url" content="{{ seo.url }}">
+{% endif %}{% if seo.image %}<meta property="og:image" content="{{ seo.image }}">
+{% endif %}<meta name="twitter:card" content="{% if seo.image %}summary_large_image{% else %}summary{% endif %}">
+{% endblock %}<meta name="theme-color" content="#032852">
+<link rel="icon" href="{% static 'img/favicon.ico' %}" sizes="any">
+<link rel="icon" type="image/png" sizes="32x32" href="{% static 'img/favicon-32.png' %}">
+<link rel="apple-touch-icon" href="{% static 'img/apple-touch-icon.png' %}">
+<link rel="preload" href="{% static 'fonts/Vazirmatn.woff2' %}" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="{% static 'css/site.css' %}">
+<script>(function(d){d.className+=' js';setTimeout(function(){if(!d.getAttribute('data-ready')){d.className+=' reveal-all'}},4000)})(document.documentElement);</script>
+{% block head_extra %}{% endblock %}
+</head>
+<body>
+<div class="ssc ssc--fill" dir="rtl">
+<a class="skip-link" href="#main">رفتن به محتوای اصلی</a>
+{% include "partials/header.html" %}
+{% include "partials/drawer.html" %}
+<main id="main" tabindex="-1">
+{% block content %}{% endblock %}
+</main>
+{% block cta %}{% include "partials/cta.html" %}{% endblock %}
+{% include "partials/footer.html" %}
+</div>
+{% block body_extra %}{% endblock %}
+<script src="{% static 'js/site.js' %}" defer></script>
+</body>
+</html>
