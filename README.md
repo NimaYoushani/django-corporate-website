@@ -1,5 +1,5 @@
 <p align="center">
-  <img src="https://capsule-render.vercel.app/api?type=waving&color=0:0F172A,55:1E40AF,100:0EA5E9&height=180&section=header&text=Django%20Corporate%20Website&fontSize=38&fontColor=FFFFFF&fontAlignY=38&desc=Persian%20RTL%20Content-Managed%20Website&descAlignY=60&descSize=14" alt="Django Corporate Website banner" width="100%" />
+  <img src="docs/banner.svg" alt="Django Corporate Website banner" width="100%" />
 </p>
 <p align="center">
   <img src="https://img.shields.io/badge/Django-Python%20Web%20App-092E20?style=for-the-badge&logo=django&logoColor=white" alt="Django" />
